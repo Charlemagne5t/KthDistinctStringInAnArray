@@ -5,18 +5,15 @@ class Solution {
     public String kthDistinct(String[] arr, int k) {
         Map<String, Integer> map = new HashMap<>();
 
-        for (int i = 0; i < arr.length; i++) {
-            int c = map.getOrDefault(arr[i], 0);
-            c++;
-            map.put(arr[i], c);
+        for (String s : arr) {
+            map.merge(s, 1, Integer::sum);
         }
-
-        for (int i = 0; i < arr.length; i++) {
-            if (map.get(arr[i]) == 1) {
+        for (String s : arr) {
+            if (map.get(s) == 1) {
                 k--;
-            }
-            if (k == 0) {
-                return arr[i];
+                if (k == 0) {
+                    return s;
+                }
             }
         }
 
